@@ -1,6 +1,6 @@
 ---
 name: cohort-snapshot
-description: "Use when comparing calling/outreach arms by stage. Build Excel."
+description: "Use when comparing outreach arms by stage. Builds Excel."
 version: 1.0.0
 author: Gautam Guduri
 license: MIT

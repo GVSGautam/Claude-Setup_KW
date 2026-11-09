@@ -8,7 +8,7 @@ FOLDERS=['00 Inbox','01 Journal','02 Projects','03 Sessions','04 Skills','05 Pla
          '06 Artifacts','07 Setup','08 Transcripts','99 Templates']
 for f in FOLDERS: os.makedirs(os.path.join(V,f), exist_ok=True)
 
-w('README.md', """
+w('README.md', r"""
 # {{VAULT_NAME}}
 
 Knowledge base distilled from my Claude usage (Claude Code, Cowork/desktop, Claude Chat).
@@ -38,7 +38,7 @@ session read this folder and start warm instead of cold.
 Nothing unredacted goes in here. See [[CLAUDE]] for conventions and the redaction policy.
 """)
 
-w('CLAUDE.md', """
+w('CLAUDE.md', r"""
 # CLAUDE.md — read this first
 
 This vault is {{YOUR_NAME}}'s distilled agent knowledge base. You are working *in* it.

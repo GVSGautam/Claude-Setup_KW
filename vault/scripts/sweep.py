@@ -43,7 +43,8 @@ CHECKS = [
 # Obvious documentation placeholders that are not real findings.
 PLACEHOLDER = re.compile(r'(?i)(example\.com|your[-_]?key|xxx+|<[a-z_]+>|\{\{|REDACTED|placeholder)')
 # SSH remotes and other non-email uses of the @ form.
-SAFE_EMAILS = {'git@github.com', 'git@gitlab.com', 'git@bitbucket.org', 'me@personal.com'}
+SAFE_EMAILS = {'git@github.com', 'git@gitlab.com', 'git@bitbucket.org',
+               'me@personal.com', 'you@personal.com', 'you@example.com'}
 # Files whose large integers are colours/ids, not card numbers.
 SKIP_DIGIT_CHECK = {'graph.json', 'appearance.json', 'workspace.json'}
 

@@ -1,0 +1,55 @@
+{
+  "_comment": [
+    "Generic pre-approved permissions, distilled from an 83-entry settings.local.json.",
+    "Company-specific entries were REMOVED: warehouse workspace URLs, BI/analytics MCP tool ids,",
+    "chat-workspace MCP ids, employer file paths, and one-off commands tied to specific decks.",
+    "",
+    "This is why sessions run with few prompts. Copy to ~/.claude/settings.local.json and add",
+    "project-specific entries as you grant them. Delete this _comment key first - Claude Code",
+    "tolerates it, but it is noise.",
+    "",
+    "REVIEW BEFORE USE: every line here is a standing grant. 'Bash(brew install *)' and",
+    "'Bash(pip install *)' let an agent install arbitrary packages. Keep them only if that",
+    "matches your risk tolerance at the new company."
+  ],
+  "permissions": {
+    "allow": [
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+
+      "Bash(pip install *)",
+      "Bash(pip3 install *)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(uv pip install *)",
+      "Bash(uvx *)",
+
+      "Bash(python3 -c ' *)",
+      "Bash(python3 -)",
+      "Bash(python3 -W ignore -)",
+      "Bash(python3 -m markitdown *)",
+      "Bash(node -e ' *)",
+
+      "Bash(mkdir -p *)",
+      "Bash(file *)",
+      "Bash(wc -l *)",
+
+      "Bash(pdftotext *)",
+      "Bash(pdftoppm *)",
+      "Bash(textutil -convert txt -stdout *)",
+
+      "Bash(brew list *)",
+      "Bash(brew info *)",
+      "Bash(brew install *)",
+      "Bash(fc-list)",
+      "Bash(fc-cache -f)",
+
+      "WebSearch",
+      "Read(//tmp/**)"
+    ]
+  }
+}

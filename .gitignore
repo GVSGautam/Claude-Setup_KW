@@ -1,0 +1,24 @@
+# Never commit real credentials or personal financial data
+.env
+.env.*
+*.key
+*.pem
+auth.json
+secrets.yaml
+
+# Local scratch
+scratch/
+out/
+*.local.md
+PERSONAL-*.md
+
+# Cached query results / real data pulls
+*.psv
+data/*.csv
+
+# OS / tooling
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+node_modules/

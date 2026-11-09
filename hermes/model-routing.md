@@ -1,0 +1,92 @@
+# Model Routing
+
+The single highest-value setting in this repo. A fresh Hermes install silently runs **everything**
+on your main model; this is the corrected routing, verified live.
+
+## The rule
+
+> `auto` is not free. Any `auxiliary.*` or `delegation.*` left at `auto` falls back to the main
+> endpoint when no cheap provider is configured.
+
+This was discovered the expensive way: four parallel research subagents, all on Opus, because
+`delegation.model` had never been set. Compression, session titles and vision were on Opus too.
+
+Check with `hermes config get auxiliary` before assuming anything is cheap.
+
+## Current routing
+
+| Work | Model | Config key |
+|---|---|---|
+| Main conversation | `claude-opus-5` | `model.default` |
+| Subagents | `claude-sonnet-5` | `delegation.model` |
+| Curator | `claude-sonnet-5` | `auxiliary.curator.model` |
+| Kanban decomposer | `claude-sonnet-5` | `auxiliary.kanban_decomposer.model` |
+| Everything else below | `claude-haiku-4.5` | `auxiliary.<task>.model` |
+
+Haiku tasks: `compression`, `title_generation`, `background_review`, `vision`,
+`memory_query_rewrite`, `goal_judge`, `profile_describer`, `triage_specifier`, `monitor`,
+`approval`, `mcp`, `skills_hub`.
+
+Also set: `delegation.max_concurrent_children: 6` (default 3), `delegation.max_iterations: 250`.
+
+## Apply it
+
+```bash
+hermes config set model.default claude-opus-5
+hermes config set delegation.model claude-sonnet-5
+hermes config set delegation.provider anthropic
+hermes config set delegation.max_concurrent_children 6
+
+for t in compression title_generation background_review vision memory_query_rewrite \
+         goal_judge profile_describer triage_specifier monitor approval mcp skills_hub; do
+  hermes config set auxiliary.$t.model claude-haiku-4.5
+  hermes config set auxiliary.$t.provider anthropic
+done
+
+for t in curator kanban_decomposer; do
+  hermes config set auxiliary.$t.model claude-sonnet-5
+  hermes config set auxiliary.$t.provider anthropic
+done
+
+hermes config get auxiliary   # verify
+```
+
+**Never hand-edit `config.yaml`.** One stray indent corrupts it and takes the gateway down.
+
+## Recognised auxiliary task keys
+
+`vision` · `compression` · `title_generation` · `background_review` · `tts_audio_tags` ·
+`curator` · `moa_reference` · `approval` · `mcp` · `skills_hub` · `memory_query_rewrite` ·
+`goal_judge` · `triage_specifier` · `kanban_decomposer` · `profile_describer` · `monitor`
+
+**Documented but not wired in this build:** `auxiliary.session_search` and `auxiliary.web_extract`.
+`hermes config set` accepts them with a warning and nothing reads them. Don't waste time on them.
+
+## Memory limits (worth knowing before you fill them)
+
+| Setting | Value |
+|---|---|
+| `memory.memory_char_limit` | 2200 (~800 tokens) |
+| `memory.user_char_limit` | 1375 (~500 tokens) |
+| `memory.nudge_interval` | 10 user turns |
+| `skills.creation_nudge_interval` | 15 |
+
+Both memory files are injected into **every turn**. They are not a knowledge base. Task knowledge
+goes to a skill or the vault.
+
+## A provider warning that outlived its config
+
+A free-tier model provider (Google AI Studio's free tier at the time) uses prompts and responses
+for product improvement, with possible human review. Auxiliary tasks send **real conversation
+content** — compression sends verbatim chunks, title generation leaks session topics, vision sends
+attached PDFs. Routing any of it to a training-enabled free tier defeats a redaction policy
+silently, on every session.
+
+Two rules that follow:
+
+1. Free-tier keys are for **deliberate public-information queries only**, in a separate session.
+2. **Never set a training-enabled tier as a fallback provider.** A fallback fires when your primary
+   is down and ships the entire live context to the backup — the worst possible moment.
+
+If billing is ever enabled on such a project, the same key usually flips to the paid, no-training
+tier, and cheap auxiliary work can legitimately move there.

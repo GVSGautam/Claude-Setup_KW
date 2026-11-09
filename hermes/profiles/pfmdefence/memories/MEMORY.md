@@ -1,0 +1,3 @@
+PFM interview prep lives at ${VAULT_ROOT}/02 Projects/Personal/PFM/ — 'Case Assignment/Submitted/' holds Gautam_Case_Q1.xlsx, Q2.xlsx, Q3.docx; 'Round 2 - Interview prep/' holds submission-defence/vulnerability-map.md, research/, and material/ (JD, assignment).
+§
+The interview-drill skill lives in the 'default' profile (${HERMES_HOME}/skills/productivity/interview-drill), not in 'pfmdefence'. skill_manage from pfmdefence cannot patch it; it must be edited from the default profile or with file tools.

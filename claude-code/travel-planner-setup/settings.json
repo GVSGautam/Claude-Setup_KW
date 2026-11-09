@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git branch:*)",
+      "Bash(git show:*)",
+      "Bash(git stash list:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(pwd)",
+      "Bash(which:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(rg:*)",
+      "Bash(wc:*)",
+      "Bash(node --version)",
+      "Bash(npm --version)",
+      "Bash(npm ls:*)",
+      "Bash(gh auth status)",
+      "Read(//Users/gautamguduri/Projects/travel-itinerary-planner/**)"
+    ],
+    "deny": [
+      "Read(//Users/gautamguduri/Projects/travel-itinerary-planner/**/.env)",
+      "Read(//Users/gautamguduri/Projects/travel-itinerary-planner/**/.env.*)",
+      "Read(//Users/gautamguduri/Projects/travel-itinerary-planner/**/*.keystore)",
+      "Read(//Users/gautamguduri/Projects/travel-itinerary-planner/**/*.jks)",
+      "Bash(git push --force:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(rm -rf:*)"
+    ]
+  }
+}

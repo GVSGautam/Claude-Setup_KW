@@ -34,6 +34,13 @@ a Hermes delivery channel for this reason — the only workspace available was t
 administered and exportable by them. Telegram was chosen instead. *This rule applies again at every
 new company, on day one.* A free personal workspace is fine; your work one is not.
 
+> **Standing exception, taken knowingly:** the Anthropic credential itself runs on the
+> employer-provided Claude account, so agent traffic does transit employer infrastructure. Accepted
+> for cost and convenience; the triggers for reversing it are in
+> [`../hermes/credentials-and-env.md`](../hermes/credentials-and-env.md). Keep the *delivery
+> channel* personal regardless — a work chat tool is a far broader exposure than the model API,
+> because colleagues and IT read it routinely.
+
 **Messaging channel choice.** Telegram over WhatsApp: the WhatsApp web bridge links a personal
 account by QR and breaks on upstream changes, and the Business Cloud API needs a Meta app, a
 dedicated number, and has a 24-hour window rule that fights with push notifications.

@@ -21,7 +21,7 @@ default. Only the deltas matter:
 
 - `pfmresearch` overrides `model.default` to `claude-sonnet-5`. Everything else inherits.
 - `pfmcase` / `pfmdefence` stay on Opus deliberately — see "interviewer bots stay expensive" in
-  [`../00-decisions/lessons.md`](../00-decisions/lessons.md).
+  [`../00-decisions/lessons.md`](../../00-decisions/lessons.md).
 - `travel` enables the `agent-importers` plugin.
 
 ## Paths are placeholders

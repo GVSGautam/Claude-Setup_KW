@@ -9,17 +9,45 @@ Work top to bottom — later steps assume earlier ones.
 
 ## 0 · Before anything — accounts
 
-**Do this first. It is the only step with a deadline, and it must happen before you lose access to
-your old work email.**
+Nothing here restores without a working credential. Sort this first.
 
-- [ ] Claude / Anthropic subscription is on a **personal** email, with personal billing
+### The standing decision: Anthropic runs on the employer's account
+
+**Current choice (revisit each transition):** Hermes authenticates against whatever Claude account
+the employer provides, rather than a personal one.
+
+What that buys: no personal spend, no second subscription to manage, and the account is already
+provisioned on day one.
+
+What it costs — know these, they are the reason to revisit:
+
+1. **The stack dies at every transition.** OAuth is tied to that account. When it is
+   deprovisioned, Hermes stops — main thread, subagents, every auxiliary task.
+2. **There is a gap at both ends.** Between last day and new-account provisioning you have no
+   Anthropic access at all. That covers notice period, any leave, and the first days of onboarding.
+3. **Personal content flows through employer infrastructure.** Vault, journal, career notes and
+   interview prep pass through a system the employer's IT administers and can export. This is a
+   deliberate, accepted tradeoff — see the matching rule in
+   [`00-decisions/lessons.md`](00-decisions/lessons.md), which it knowingly contradicts.
+
+**Switch to a personal Anthropic account if any of these become true:** you want continuity across
+the gap, you are putting genuinely sensitive personal material through it, or you are somewhere
+with strict DLP. Pay-as-you-go API credits cost nothing when idle. Nothing else in this repo
+changes — only the credential you add in step 2.
+
+### Accounts that must stay personal
+
+These are what keep the stack recoverable regardless of the Anthropic decision.
+
+- [ ] `gh auth status` shows a **personal** account, not a work SSO session — this repo lives there
 - [ ] Google account behind any Gemini / AI Studio key is personal
-- [ ] `gh auth status` shows a personal account, not a work SSO session
-- [ ] 2FA recovery codes for all of the above are in a password manager you own
+- [ ] 2FA recovery codes are in a password manager **you** own, not a company tool
+- [ ] This repo is pushed and current before your last day
+
+> The repo is the continuity mechanism. The account is rented; the method is yours. Keep it
+> updated and the next transition costs an afternoon.
 
 Detail: [`hermes/credentials-and-env.md`](hermes/credentials-and-env.md).
-
-> A perfectly restored config that cannot authenticate is a dead setup.
 
 ---
 

@@ -41,22 +41,53 @@ Provider keys Hermes recognises (set only the ones you use):
 `GOOGLE_API_KEY` / `GEMINI_API_KEY` · `GLM_API_KEY` · `KIMI_API_KEY` · `MINIMAX_API_KEY` ·
 `HF_TOKEN` · `NVIDIA_API_KEY` · `DEEPINFRA_API_KEY` · `AI_GATEWAY_API_KEY`
 
-## ⚠️ Account portability — check this before your last day
+## Account model — employer Anthropic, personal everything else
 
-Hermes authenticates to Anthropic by **OAuth against a specific account**. Restoring this repo onto
-a new machine gives you a runtime that cannot log in if that account is gone.
+Hermes authenticates to Anthropic by **OAuth against a specific account**, and `auth.json` stores
+only tokens — no email, no account identifier. Nothing on the machine tells you whose account it
+is. Check at claude.ai → Settings → Account if you ever need to confirm.
 
-Audit, in this order:
+**Standing decision:** Anthropic runs on the **employer-provided** Claude account. Accepted
+consequences, restated so future-you doesn't mistake this for an oversight:
 
-1. **Which email is the Anthropic / Claude subscription on?** If it is a work address or the
-   billing sits on a company card, you lose the login — not just the config. Migrate to a personal
-   account *before* you lose mailbox access.
-2. **Same question for the Google account** behind any AI Studio / Gemini key.
-3. **GitHub** — confirm `gh auth status` shows a personal account, not a work SSO session that gets
-   revoked on offboarding.
-4. **Anything tied to an employer SSO** (Atlassian, Figma, Drive, Slack) is gone on day one by
-   design. Don't plan around it.
-5. **2FA recovery codes** for the personal accounts — move them to a password manager you own.
+- Hermes stops working the moment that account is deprovisioned. Expect it to keep refreshing
+  right up until it abruptly doesn't.
+- No Anthropic access during the gap between jobs.
+- Personal content (vault, journal, career notes) transits employer-administered infrastructure.
+  This knowingly contradicts the "don't route personal content through an employer workspace" rule
+  in [`../00-decisions/lessons.md`](../00-decisions/lessons.md). It is a cost/convenience call, not
+  an accident.
 
-A config bundle that restores perfectly into a runtime with no valid credentials is still a dead
-setup. This is the highest-risk item in the whole migration and the only one with a deadline.
+**Revisit when:** you need continuity across a transition, the personal material gets sensitive, or
+the employer runs strict DLP. The fix is one command — `hermes auth add anthropic --type oauth`
+against a personal account — and nothing else in this repo changes.
+
+### Running both at once
+
+Hermes keeps a credential pool, so work and personal credentials can coexist:
+
+```bash
+hermes auth add anthropic --type oauth          # employer account
+hermes auth add anthropic --type api-key        # personal, pay-as-you-go
+hermes auth list                                # priority decides the default
+```
+
+Useful if you want work sessions on the company account and personal ones on your own.
+
+### What must stay personal regardless
+
+| Account | Why |
+|---|---|
+| **GitHub** | This repo lives there. A work SSO session is revoked on exit — verify with `gh auth status` |
+| **Google / Gemini** | Survives transitions; your only non-Anthropic fallback |
+| **Password manager** | 2FA recovery codes for the above. Never a company tool |
+
+### Leaving checklist
+
+- [ ] This repo pushed and current — it is the continuity mechanism, not the account
+- [ ] `gh auth status` shows a personal account
+- [ ] Gemini key under a personal Google account
+- [ ] 2FA recovery codes in a password manager you own
+- [ ] **Do not bulk-export work chats or Projects.** Content in a company-administered account is
+      company property. Your own skills are already in this repo, de-identified. Nothing else there
+      was ever yours.

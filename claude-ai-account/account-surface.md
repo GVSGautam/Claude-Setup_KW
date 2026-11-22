@@ -120,11 +120,18 @@ These were learned on specific vendors, but the *shape* of each trap recurs ever
 
 ---
 
-## 6. ⚠️ Account ownership — do this before your last day
+## 6 · Account ownership
 
-The skills and connectors above are worthless if the login is gone. See
-[`../hermes/credentials-and-env.md`](../hermes/credentials-and-env.md) for the full audit, but the
-short version:
+The Claude account is **employer-provided by choice** — see
+[`../hermes/credentials-and-env.md`](../hermes/credentials-and-env.md) for the reasoning and the
+triggers to switch to a personal one.
 
-**If the Claude subscription is billed to the company or registered to the work email, you lose the
-account — not just the config.** Migrate to a personal account while you still have mailbox access.
+Two consequences that matter on arrival:
+
+- **Everything on this page gets rebuilt on the new account.** Skills reinstate automatically;
+  connectors need fresh OAuth. Budget an hour in week one.
+- **Nothing in the old account comes with you.** Chats and Projects there are company property —
+  don't bulk-export them. Your two custom skills are already in this repo, de-identified. That was
+  the only portable part.
+
+Keep **GitHub personal**. It holds this repo, which is what actually carries across.

@@ -58,9 +58,20 @@ and real schema removed:
 - **No personal financial data.** The comp-negotiation reference is a method with a blank table.
 - Run `python3 vault/scripts/sweep.py .` before every push. It must print `0 hits`.
 
-## ⚠️ Before you leave a job
+## Before you leave a job
 
-Read the account-ownership section in
-[`hermes/credentials-and-env.md`](hermes/credentials-and-env.md). **This is the only item with a
-deadline.** If your AI subscriptions are billed to the company or registered to a work email, you
-lose the accounts — and a perfect config bundle that can't authenticate is a dead setup.
+The Anthropic credential is **employer-provided by choice** — the stack dies when that account is
+deprovisioned, and gets re-authed on the new one. That's the accepted tradeoff; the reasoning and
+the triggers to revisit it are in
+[`hermes/credentials-and-env.md`](hermes/credentials-and-env.md).
+
+Which makes **this repo** the thing that actually carries over. Keep it current.
+
+- [ ] Repo pushed and up to date
+- [ ] `gh auth status` shows a **personal** account — not work SSO, or you lose the repo too
+- [ ] Gemini key under a personal Google account
+- [ ] 2FA recovery codes in a password manager you own
+- [ ] **Don't bulk-export work chats or Projects** — company-administered content is company
+      property. Your own skills are already here, de-identified
+
+Restoring at the new place: [`REBUILD.md`](REBUILD.md), about an afternoon.

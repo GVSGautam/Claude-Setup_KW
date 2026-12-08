@@ -1,0 +1,13 @@
+about account accounts activity admin ai alerts analytics api approvals archive assets audit auth backup backups billing brand campaigns categories category changelog chat check checker clients compare components config contacts content dashboard data debug demo digest docs drafts editor events experiments export feedback files flows forms groups guide guides help history home import inbox insights integrations invite invites jobs journeys keys languages library links lint list live log login logout media members messages meta metrics monitor new notifications onboarding org organization overview pending phone playground policies preview pricing profile projects prompts queue reports requests review reviews rules sandbox search send senders settings setup signin signout snippets stats status support sync tags team teams template templates terms test tools translations trash trends usage users variables versions waba webhooks workflows workspace
+
+# cron / job names
+cleanup daily digest hourly nightly poll purge refresh reconcile retry rollup scan sweep weekly
+
+# webhook sources (extend per target's likely vendors)
+clevertap github hubspot intercom mixpanel razorpay salesforce segment sendgrid shopify slack stripe twilio zapier
+
+# auth endpoints
+callback csrf error get-session ok providers session sign-in sign-out signin signout token verify
+
+# fintech domain (example of extending per target)
+aadhaar cards collections consent credit disbursal emi kyc ledger limits loans mandates nach offers onboarding payouts pan refunds repayments rewards statements transactions upi wallet

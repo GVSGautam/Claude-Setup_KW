@@ -38,6 +38,10 @@ CHECKS = [
  ('Card/Aadhaar digits', re.compile(r'\b[0-9]{4}[ -]?[0-9]{4}[ -]?[0-9]{4}[ -]?[0-9]{4}\b')),
  ('Phone (IN)',          re.compile(r'(?<![\d.\-])(?:\+?91[\-\s]?)?[6-9]\d{9}(?![\d.\-])')),
  ('Email',               re.compile(r'\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b')),
+ # Personal finance / compensation. Catches the memory-file leak class: a salary figure in
+ # Indian lakh notation or a comp keyword sitting next to an amount.
+ ('Salary/comp figure',  re.compile(r'(?i)\b(salary|ctc|in-?hand|pre-?tds|post-?tds|take-?home|appraisal|bonus|increment|loan\s+emi)\b[^.\n]{0,40}?[\d,]{5,}')),
+ ('Indian lakh amount',  re.compile(r'\b\d{1,2},\d{2},\d{3}\b')),
 ]
 
 # Obvious documentation placeholders that are not real findings.

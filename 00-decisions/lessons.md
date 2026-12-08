@@ -61,6 +61,13 @@ re-read as a standing order in later sessions and will override a live request.
 **Scratch directories are pruned after 24h idle.** Never leave the only copy of a build script or a
 query in scratch. This repo exists partly because of that lesson.
 
+**Memory files accumulate PII between exports — re-read them every single time.** `MEMORY.md` is
+written incrementally by the agent across months, and what started as project pointers silently
+grew to include a full legal name, family members' names, exact salary history and loan details.
+Nothing flagged it; each individual write was reasonable. **Never refresh memory into an export
+with `cp` or `sed`.** Open both files, read every line, and decide per entry. The portable part is
+usually the standing rules; the sensitive part is usually whatever the most recent project needed.
+
 **Durable context goes to the knowledge base, not just the chat.** Specifically capture: which
 tables/events to use *and their traps*, the RCA methodology, confounds found, and — explicitly —
 **what could not be measured**. The last one is the most frequently lost and the most valuable.

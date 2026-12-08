@@ -17,7 +17,7 @@ Check with `hermes config get auxiliary` before assuming anything is cheap.
 
 | Work | Model | Config key |
 |---|---|---|
-| Main conversation | `claude-opus-5` | `model.default` |
+| Main conversation | `claude-opus-5-5` | `model.default` |
 | Subagents | `claude-sonnet-5` | `delegation.model` |
 | Curator | `claude-sonnet-5` | `auxiliary.curator.model` |
 | Kanban decomposer | `claude-sonnet-5` | `auxiliary.kanban_decomposer.model` |
@@ -29,27 +29,49 @@ Haiku tasks: `compression`, `title_generation`, `background_review`, `vision`,
 
 Also set: `delegation.max_concurrent_children: 6` (default 3), `delegation.max_iterations: 250`.
 
+### ⚠️ Still unrouted — audit these on every fresh install
+
+These sit at `provider: auto, model: ''`, which means **they run on `model.default`** — currently
+Opus. They are cheap to fix and easy to miss because `hermes doctor` says nothing about them.
+
+| Task | Fires when | Suggested |
+|---|---|---|
+| `review` | Background code/work review | `claude-haiku-4.5` |
+| `tts_audio_tags` | Text-to-speech tagging | `claude-haiku-4.5` |
+| `voice_chat` | Voice sessions | `claude-haiku-4.5` |
+| `group_router` | Routing in group chats | `claude-haiku-4.5` |
+| `moa_reference` | Mixture-of-agents, only if enabled | `claude-haiku-4.5` |
+| `moa_aggregator` | Mixture-of-agents, only if enabled | `claude-sonnet-5` |
+
+Most are dormant unless you use voice, groups or MoA — but a dormant task on Opus is one feature
+flag away from being expensive. Route them anyway.
+
 ## Apply it
 
 ```bash
-hermes config set model.default claude-opus-5
+hermes config set model.default claude-opus-5-5
 hermes config set delegation.model claude-sonnet-5
 hermes config set delegation.provider anthropic
 hermes config set delegation.max_concurrent_children 6
 
 for t in compression title_generation background_review vision memory_query_rewrite \
-         goal_judge profile_describer triage_specifier monitor approval mcp skills_hub; do
+         goal_judge profile_describer triage_specifier monitor approval mcp skills_hub \
+         review tts_audio_tags voice_chat group_router moa_reference; do
   hermes config set auxiliary.$t.model claude-haiku-4.5
   hermes config set auxiliary.$t.provider anthropic
 done
 
-for t in curator kanban_decomposer; do
+for t in curator kanban_decomposer moa_aggregator; do
   hermes config set auxiliary.$t.model claude-sonnet-5
   hermes config set auxiliary.$t.provider anthropic
 done
 
-hermes config get auxiliary   # verify
+hermes config get auxiliary   # verify: no 'auto', no empty model
 ```
+
+Model names move. Before pasting this at a new install, check what's current with
+`hermes models list` — `claude-opus-5` became `claude-opus-5-5` partway through this setup's life,
+and a stale name silently falls back.
 
 **Never hand-edit `config.yaml`.** One stray indent corrupts it and takes the gateway down.
 

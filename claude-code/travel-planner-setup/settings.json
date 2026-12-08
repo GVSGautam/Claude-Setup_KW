@@ -20,13 +20,13 @@
       "Bash(npm --version)",
       "Bash(npm ls:*)",
       "Bash(gh auth status)",
-      "Read(//Users/gautamguduri/Projects/travel-itinerary-planner/**)"
+      "Read(//${HOME}/Projects/travel-itinerary-planner/**)"
     ],
     "deny": [
-      "Read(//Users/gautamguduri/Projects/travel-itinerary-planner/**/.env)",
-      "Read(//Users/gautamguduri/Projects/travel-itinerary-planner/**/.env.*)",
-      "Read(//Users/gautamguduri/Projects/travel-itinerary-planner/**/*.keystore)",
-      "Read(//Users/gautamguduri/Projects/travel-itinerary-planner/**/*.jks)",
+      "Read(//${HOME}/Projects/travel-itinerary-planner/**/.env)",
+      "Read(//${HOME}/Projects/travel-itinerary-planner/**/.env.*)",
+      "Read(//${HOME}/Projects/travel-itinerary-planner/**/*.keystore)",
+      "Read(//${HOME}/Projects/travel-itinerary-planner/**/*.jks)",
       "Bash(git push --force:*)",
       "Bash(git reset --hard:*)",
       "Bash(rm -rf:*)"

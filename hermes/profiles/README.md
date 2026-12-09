@@ -10,11 +10,13 @@ in character, a project with its own conventions, or anything you want to be abl
 
 | Profile | Model | Purpose | Shipped here |
 |---|---|---|---|
-| `default` | `claude-opus-5` | General work | `../SOUL.md`, `../memories/` |
+| `default` | `claude-opus-5-5` | General work | `../SOUL.md`, `../memories/` |
 | `pfmcase` | `claude-opus-5` | Live case-drill interviewer | `SOUL.md` + memories |
 | `pfmdefence` | `claude-opus-5` | Submission cross-examination | `SOUL.md` + memories |
 | `pfmresearch` | `claude-sonnet-5` | Interview research, citations enforced | `SOUL.md` |
 | `travel` | `claude-opus-5` | Personal app build partner | `SOUL.md` |
+| `resume` | `claude-opus-5-5` | Resume drafting / review bot | **template only** — [`resume/SOUL.template.md`](resume/SOUL.template.md) |
+| `interview` | — | Mock-interview bot for another person | **not exported** — see below |
 
 The 2,400-line `config.yaml` is **not** duplicated per profile — each one was near-identical to the
 default. Only the deltas matter:
@@ -60,6 +62,18 @@ sh bin/_make-profile-wrappers.sh pfmcase pfmdefence pfmresearch travel
   a default-profile skill via `skill_view` but `skill_manage` patches are **rejected**. Edit from
   the owning profile or with file tools.
 - **Inside a profile, resolve paths from `$HERMES_HOME`,** never hardcoded `~/.hermes`.
+
+## Two profiles are deliberately not exported
+
+Some personas are too PII-dense to port. A bot built *for a named person* accumulates their name,
+employer and target roles; a bot that *helps others* accumulates everyone it has helped.
+
+- **`resume`** — rebuilt from [`resume/SOUL.template.md`](resume/SOUL.template.md), which keeps the
+  behavioural contract and drops the roster. ~10 minutes.
+- **`interview`** — a mock-interview bot built for another individual. Not exported at all: it is
+  that person's prep, not your stack. The method survives as the `technical-interview-drill` skill.
+
+Rule of thumb: export the **behavioural contract**, rebuild the **roster**.
 
 ## The persona files are the point
 

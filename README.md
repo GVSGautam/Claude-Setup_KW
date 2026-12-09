@@ -20,7 +20,7 @@ Start with **[`REBUILD.md`](REBUILD.md)**.
 | [`claude-code/memory/`](claude-code/memory/README.md) | Working-style memories — how Claude is told to explain, recommend and lay out work | **Immediately after a restore.** Without it the rebuild behaves like a stranger |
 | [`claude-ai-account/`](claude-ai-account/account-surface.md) | claude.ai skills/plugins/connectors re-enable checklist | First week at a new company |
 | [`vault/`](vault/) | Knowledge-base scaffolding: scripts, templates, Obsidian config | Building a new knowledge base |
-| [`skills/portable/`](skills/portable/) | 26 skills that work anywhere, copied as-is | — |
+| [`skills/portable/`](skills/portable/) | 27 skills that work anywhere, copied as-is | — |
 | [`skills/generic/`](skills/generic/) | 5 skills rebuilt from company-specific originals | — |
 | [`reference/agent.md`](reference/agent.md) | A production multi-agent pipeline contract | Designing any unattended agent system |
 
@@ -36,11 +36,12 @@ Start with **[`REBUILD.md`](REBUILD.md)**.
 
 ## Skills
 
-**Portable (26)** — copied unchanged:
+**Portable (27)** — copied unchanged:
 `ai-upskilling-roadmap` · `competitor-news-monitor` · `data-analysis-reporting` · `data-export-and-portability` ·
 `document-to-action-items` · `github` · `grounded-citations` · `hermes-agent-skill-authoring` ·
 `instagram-reel-extraction` · `interview-drill` · `interview-preparation` · `meeting-action-items` ·
-`messaging-platform-building` · `obsidian` · `operations-handoff-documentation` · `portable-ai-stack` ·
+`messaging-platform-building` · `obsidian` · `operations-handoff-documentation` · `personal-spends-tracker` ·
+`portable-ai-stack` ·
 `product-price-monitor` · `public-speaking-prep` · `resume-drafting-and-review` · `sdlc-review` ·
 `teams-meeting-pipeline` · `technical-interview-drill` · `ticketing-funnel-teardown` · `travel-itinerary-siem-reap-planning` ·
 `web-app-surface-mapping` · `weekly-review-planning`

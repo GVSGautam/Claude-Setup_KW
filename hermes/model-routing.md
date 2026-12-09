@@ -29,10 +29,19 @@ Haiku tasks: `compression`, `title_generation`, `background_review`, `vision`,
 
 Also set: `delegation.max_concurrent_children: 6` (default 3), `delegation.max_iterations: 250`.
 
-### ⚠️ Still unrouted — audit these on every fresh install
+### ⚠️ Still unrouted — audit the RUNTIME, not the config file
 
-These sit at `provider: auto, model: ''`, which means **they run on `model.default`** — currently
-Opus. They are cheap to fix and easy to miss because `hermes doctor` says nothing about them.
+**`config.yaml` is not the source of truth for what exists.** It contains only the tasks you have
+explicitly set — 14 of them. The runtime recognises **20**. The 6 that never appear in the file
+default to `provider: auto`, which resolves to `model.default` — currently Opus.
+
+This is why reading `config.yaml` and running `hermes config get auxiliary` give different answers,
+and why a reviewer checking the file alone will correctly report "14 entries, all explicitly
+routed" and still be missing six live tasks. Always audit with:
+
+```bash
+hermes config get auxiliary | grep -B1 "provider: auto"
+```
 
 | Task | Fires when | Suggested |
 |---|---|---|
@@ -45,6 +54,8 @@ Opus. They are cheap to fix and easy to miss because `hermes doctor` says nothin
 
 Most are dormant unless you use voice, groups or MoA — but a dormant task on Opus is one feature
 flag away from being expensive. Route them anyway.
+
+Verified 2026-12-09: `config.yaml` = 14 keys, runtime = 20 keys, difference = exactly these 6.
 
 ## Apply it
 

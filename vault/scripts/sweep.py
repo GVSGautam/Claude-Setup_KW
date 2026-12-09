@@ -42,7 +42,10 @@ CHECKS = [
  ('PAN (IN)',            re.compile(r'\b[A-Z]{5}[0-9]{4}[A-Z]\b')),
  ('IFSC (IN)',           re.compile(r'\b[A-Z]{4}0[A-Z0-9]{6}\b')),
  ('Card/Aadhaar digits', re.compile(r'\b[0-9]{4}[ -]?[0-9]{4}[ -]?[0-9]{4}[ -]?[0-9]{4}\b')),
- ('Phone (IN)',          re.compile(r'(?<![\d.\-])(?:\+?91[\-\s]?)?[6-9]\d{9}(?![\d.\-])')),
+ # Lookbehind excludes \w and '/' so URL path segments and identifiers can't match:
+ # apps.apple.com/app/id6451234567 is an App Store ID, not a phone number. Fix the class,
+ # not the instance — a real number is always preceded by whitespace or punctuation.
+ ('Phone (IN)',          re.compile(r'(?<![\w.\-/])(?:\+?91[\-\s]?)?[6-9]\d{9}(?![\w.\-/])')),
  ('Email',               re.compile(r'\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b')),
  # Personal finance / compensation. Catches the memory-file leak class: a salary figure in
  # Indian lakh notation or a comp keyword sitting next to an amount.

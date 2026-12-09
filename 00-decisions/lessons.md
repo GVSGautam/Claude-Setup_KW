@@ -58,6 +58,22 @@ about a task, it belongs in a skill or the vault. Memory gets at most a one-line
 **Write memory as facts, not instructions.** `Gautam prefers X` is correct. `Always do X` gets
 re-read as a standing order in later sessions and will override a live request.
 
+**This repo has more than one writer.** Hermes and Claude Code both push here, and a clone taken
+minutes earlier has no way to notice it went stale. Always `git pull --rebase origin main` before
+you *write*, not just before you push. A rejected push means divergence, not authentication —
+rebase and retry. **Never `--force`:** this repo is the backup, so a forced history destroys the
+only copy of whatever the other writer added.
+
+**A security gate must fail loudly, never silently pass.** `sweep.py` shipped with a de-identified
+default root (`~/Data Vault`) that doesn't exist on any real machine, so a bare run scanned zero
+files and exited 0 — while the README advertised it as a pre-commit gate. Any scanner whose target
+is missing must exit non-zero. Success and "nothing to check" must never look the same.
+
+**Scope lines are not permission to regenerate.** "Claude Code settings | Yes" in the export table
+meant those files travel, not that they're machine-generated and safe to overwrite. Hand-authored
+content can sit inside your export scope. Run `git log -- <path>` before overwriting a folder; if
+the last commit wasn't yours, stop.
+
 **Scratch directories are pruned after 24h idle.** Never leave the only copy of a build script or a
 query in scratch. This repo exists partly because of that lesson.
 

@@ -104,7 +104,7 @@ For **bulk re-identification** (13+ files), use `delegate_task` to dispatch agen
 ```python
 delegate_task(tasks=[
   {
-    "goal": "De-identify 8 Hermes skills: Replace OldCo→{{COMPANY}}, first-name→{{YOUR_NAME}}, company email→{{WORK_EMAIL}}, hardcoded paths→env vars. KEEP methods and process. Output ready for git add.",
+    "goal": "De-identify 8 Hermes skills: Replace {{COMPANY}} and {{YOUR_NAME}} placeholders, company email→{{WORK_EMAIL}}, hardcoded paths→env vars. KEEP methods and process. Output ready for git add.",
     "context": "Skills in ~/ai-stack/skills/portable/. Read EACH file, apply replacements in-place via write_file/patch. Do not add docs or change method."
   },
   {
@@ -128,11 +128,29 @@ These three docs should let another person (or future-you) restore this setup in
 
 ### Phase 6: Verify & Push
 
+**Pull before you write.** This repo can have more than one writer (a Claude Code session, another
+machine, the GitHub web UI). A clone taken minutes before your push has no way to notice it went
+stale, and nothing warns you.
+
 ```bash
 cd ~/ai-stack
+git pull --rebase origin main   # ALWAYS first, BEFORE any edit — not just before the push
 
-# Final scan
+# Check GitHub account is the right one
+gh auth status   # Confirm active account matches repo owner
+if gh repo view > /dev/null 2>&1; then
+  echo "✓ repo is accessible"
+else
+  gh auth switch   # Switch to the correct account
+fi
+
+# Final scan on staging repo AND source folders
+echo "=== Staging repo scan ==="
 python3 vault/scripts/sweep.py . || echo 'Fix hits before proceeding'
+echo "=== Live Hermes scan ==="
+python3 vault/scripts/sweep.py ~/.hermes || echo 'Fix leaks in source'
+echo "=== Live Vault scan ==="
+python3 vault/scripts/sweep.py ~/'*Data Vault' 2>/dev/null || echo 'check path'
 
 # Git review
 git status
@@ -140,8 +158,11 @@ git diff HEAD --stat
 
 # Commit
 git add -A
-git commit -m 'complete portable stack: [describe what you included]’
-git push -u origin main
+git commit -m 'complete portable stack: [describe what you included]'
+
+# If this is rejected as non-fast-forward, someone else pushed: rebase, re-sweep, retry.
+# NEVER --force. This repo is the backup; forced history destroys the only copy.
+git push origin main || { git pull --rebase origin main && python3 vault/scripts/sweep.py . && git push origin main; }
 
 # Verify both HEAD are in sync
 echo "local:  $(git rev-parse HEAD)"
@@ -159,19 +180,58 @@ echo "files:  $(git ls-files | wc -l)"
 
 ## Pitfalls
 
+**Never let the scanner exit 0 on an empty scan.** If the target directory does not exist, fail
+loudly. A gate whose default root is a de-identified placeholder (`~/Data Vault`) scans nothing,
+prints `0 hits`, exits 0 — and the README advertises it as a pre-commit hook. Guard the root:
+
+```python
+if not os.path.isdir(V):
+    sys.exit(f"sweep: no such directory: {V}\nRefusing to exit 0 on an empty scan.")
+```
+
+**A rejected push means divergence, not auth — rebase, never force.** The documented recovery for a
+failed push (`gh auth switch`) only covers authentication, which presents as `Repository not
+found`. A non-fast-forward rejection is a different failure with the opposite fix. `--force` here
+destroys work that exists nowhere else.
+
+**Keep exactly one working copy.** Two clones of the export repo on the same machine diverge
+silently and each one looks authoritative. Pick one path; delete the other.
+
+**Some files inside your export scope are hand-maintained — never regenerate them.** A scope line
+like "Claude Code settings | Yes" does not mean the folder is yours to rewrite. If it holds
+human-authored content (e.g. de-identified auto-memory files that are the *only* copy of the
+working-style rules, where no `~/.claude/CLAUDE.md` exists), regenerating the parent destroys it.
+Run `git log -- <path>` before overwriting; if the last commit wasn't yours, stop and ask.
+
+**Counts printed in the README go stale within the hour.** "Portable (13)" against a tree of 26 is
+a doc that lies. Update the count in the SAME commit that adds a skill, or print no number at all.
+
+**Audit the runtime, not the config file.** `config.yaml` holds only the keys you explicitly set;
+the runtime may recognise more, and absent keys default to `auto` — i.e. your expensive main model.
+Grepping the YAML will report everything routed while live tasks run unrouted. Use the CLI's own
+view (`hermes config get auxiliary`) and diff it against the file.
+
+**A vault script may be a symlink into this repo.** Once linked, `cp` over it replaces the link
+with a stale copy and the two silently diverge. Check `ls -l` before copying, and keep
+machine-specific values (allow-lists, real paths) in a wrapper script beside it, outside the repo.
+
 **Forgetting the account audit until after you lose access.** Move personal subscriptions to personal emails NOW, before you lose the work account. This is the only step with a hard deadline. Everything else you can reconstruct; accounts you cannot.
 
-**Hardcoded paths in Python/shell scripts.** Always audit `scripts/` and `commands/` before exporting. Replace `$HOME/<you>/<Your> Data Vault` with `${VAULT_ROOT}`, `/home/username/.hermes` with `${HERMES_HOME}`. Future-you on a different machine will have a completely different path.
+**Memory files accumulate PII incrementally — never refresh them into an export mechanically.** `MEMORY.md` is written over months by the agent, and what started as project pointers silently grew to include legal names, family members' names, exact salary history, and loan details. No individual write flagged it; each was reasonable in context. When refreshing, **open both MEMORY.md and USER.md, read every line, and decide per entry** which parts are portable and which are machine-specific or sensitive. The portable part is usually the standing rules; the sensitive part is whatever the most recent project needed. Use `read_file`, review, then `write_file` manually — never `cp` or `sed` memory files from live config into an export.
+
+**GitHub auth can silently flip between multiple accounts if you have several logged in.** `gh auth status` shows the active account; `git push` uses whatever the credential helper hands over, which might be a different account. If you get `Repository not found`, first verify the repo exists and is under the account you think, then `gh auth switch` to select the right account and re-run `git push`. Check this explicitly in Phase 6; it is a silent failure that burns time.
+
+**Hardcoded paths in Python/shell scripts.** Always audit `scripts/` and `commands/` before exporting. Replace `${VAULT_ROOT}` with `${VAULT_ROOT}`, `/home/username/.hermes` with `${HERMES_HOME}`. Future-you on a different machine will have a completely different path.
 
 **`__pycache__` and `.pyc` files in the export.** These are binaries, they are machine-specific, and they bloat the repo. Add a `.gitignore` line: `__pycache__/` and `*.pyc` before any commit. Remove them with `git rm -r --cached` if they snuck in.
 
-**False positives in the security scan lock you up.** Add common documentation patterns to the scanner's whitelist: `example.com`, `{{PLACEHOLDERS}}`, SSH hosts like `git@github.com`, colour codes in `.json`. The sweep should be quiet enough that you actually use it; over-alerting means you skip it.
+**False positives in the security scan lock you up.** Add common documentation patterns to the scanner's whitelist: `example.com`, `{{PLACEHOLDERS}}`, SSH hosts like `git@github.com`, colour codes in `.json`. The sweep should be quiet enough that you actually use it; over-alerting means you skip it. Update `sweep.py` to catch the class, not just today's false positive — e.g., add both `Salary/comp figure` (keyword near amount) and `Indian lakh amount` (5-digit notation) as patterns, not just the specific numbers that triggered today.
 
 **Delegation interrupted mid-write without you noticing.** After a `delegate_task` returns, **immediately** call `terminal(command="cd ~/ai-stack && git status")`. Check what actually landed. Use `git diff --name-only` to spot missing files. Re-dispatch the missing subset to a new agent. Never assume all files were processed just because the delegation returned.
 
 **Forgetting to test templates after de-identification.** After replacing `${VAULT_ROOT}`, run one `vault/scripts/skeleton.py` with the env var set: `VAULT_ROOT=/tmp/test python3 vault/scripts/skeleton.py`. It should not crash. A broken template is useless on day one.
 
-**Scanning only the staging repo but forgetting to scan your actual folders.** Before you finalize your export, also run the scan on `~/.hermes`, `~/.claude`, and your vault. Some things won't make it into staging — catch leaks before they go live.
+**Scanning only the staging repo but forgetting to scan your actual folders.** Before you finalize your export, also run the scan on `~/.hermes`, `~/.claude`, and your vault. Some things won't make it into staging — catch leaks before they go live. Automate the final check into Phase 6: before the commit, run `sweep.py` on the LIVE folders as well as the staging repo, and report both counts. If either is non-zero, fix and re-scan; never commit while source folders still have hits.
 
 ## Verification
 
@@ -187,4 +247,4 @@ echo "files:  $(git ls-files | wc -l)"
 
 ## References
 
-See `data-export-and-portability` for the de-identification and scanning mechanics.
+See `data-export-and-portability` for the de-identification and scanning mechanics. See `hermes-routing-audit.md` for a detailed routing table review before export — overlooking this burns money at the new workplace.

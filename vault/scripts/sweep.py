@@ -14,6 +14,12 @@ V = os.path.expanduser(
     sys.argv[1] if len(sys.argv) > 1
     else os.environ.get('VAULT_ROOT', '~/Data Vault')
 )
+if not os.path.isdir(V):
+    sys.exit(f"sweep: no such directory: {V}\n"
+             "Pass the vault path as an argument or set VAULT_ROOT. "
+             "Refusing to exit 0 on an empty scan — a gate that silently passes is worse "
+             "than no gate at all.")
+
 # Emails that are legitimately yours and should not be flagged.
 KEEP = {e.strip().lower() for e in os.environ.get('ALLOW_EMAILS', '').split(',') if e.strip()}
 

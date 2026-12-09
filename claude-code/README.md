@@ -27,7 +27,8 @@ Reinstall: `sh install-plugins.sh`, then copy `settings.json` to `~/.claude/sett
 | `settings.json` | `~/.claude/settings.json` | Enabled plugins, marketplace, `promptSuggestionEnabled: false`. Safe verbatim |
 | `settings.local.generic.json` | `~/.claude/settings.local.json` | **Review before use.** 30 generic grants distilled from 83 |
 | `install-plugins.sh` | — | Run once |
-| `travel-planner-setup/` | a project's `.claude/` | See below |
+| `memory/` | `~/.claude/projects/<slug>/memory/` | **Working-style memories.** There is no global `~/.claude/CLAUDE.md` on this setup — this folder is where behaviour rules actually live. See its README for the slug |
+| `travel-planner-setup/` | a project's `.claude/` + repo root | See below |
 
 ## settings.local.json — what was dropped and why
 
@@ -42,6 +43,16 @@ Most were not portable. Removed:
 
 What survived is the ~30 lines that are genuinely about *your way of working*: git, package
 managers, inline interpreters, document conversion, and `WebSearch`.
+
+## travel-planner-setup — a worked project layer
+
+`CLAUDE.md` is the project's 299-line operating manual: the 22 rules the `auditor` agent
+enforces, the build loop, git conventions, the ADR format, Play Store constraints baked in from
+day one, and the session protocol. The agent and the four commands are meaningless without it —
+`auditor.md` audits against rules that live only in this file.
+
+Of the 22 rules, 8 are enforced by tests and 14 are judgement calls the agent reads. The split is
+the point: don't write a rule you can test as prose, and don't pretend a judgement call is a test.
 
 > **Read every line before copying.** `Bash(brew install *)` and `Bash(pip install *)` are standing
 > grants to install arbitrary packages. They were reasonable on a personal machine; decide again on

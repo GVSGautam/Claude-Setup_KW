@@ -156,6 +156,9 @@ that worked:
   Keep their shared source lists, routing, and formats in sync deliberately (a sync note at the top
   of each file, cross-referencing the others, plus propagating any source-list change to every
   sibling job) — this is the practical substitute for a true single shared config.
+- **Stagger the fire times off the hour** (e.g. 12:08 and 17:41 rather than 12:00 and 17:30). Round
+  times collide with every other scheduled job on the machine and with the source sites' own
+  publishing cron, which is exactly when fetches are slowest and most likely to fail.
 
 ## Output format and length discipline
 
@@ -174,6 +177,24 @@ that worked:
   edition) and hold to it every run — length creep is a slow failure mode across hundreds of runs.
 - If an automation leaves browser tabs or sessions open, close them every run as the last step,
   regardless of whether anything was posted — don't let cleanup depend on the happy path.
+
+### Chat-platform rendering quirks
+
+These cost several runs each to discover, and none of them are in any platform's documentation:
+
+- **Consecutive newlines get collapsed.** Paragraphs that look spaced in your draft arrive as one
+  dense block. Put a blank Braille character (`U+2800`) on its own line between paragraphs to force
+  a visible gap — it is whitespace to a reader and a real character to the renderer.
+- **Markdown horizontal rules (`---`) can be rejected outright** by the posting API. Use a bold
+  header or a blank line as a separator instead.
+- **Bold the headline of every item.** Without it, consecutive items visually merge and the reader
+  cannot tell where one story ends and the next begins.
+- **Respect the per-message character cap** (3000 on one widely used platform). Above it, split
+  into two posts and broadcast the continuation back to the channel — otherwise half the brief is
+  buried in a thread nobody opens.
+- **Resist an editorial "our take" section** when the audience is a team of people paid to form
+  their own view. Report the news; let them draw the conclusion. It also stops the brief from
+  slowly becoming an opinion column nobody trusts.
 
 ---
 

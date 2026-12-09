@@ -136,6 +136,11 @@ stale, and nothing warns you.
 cd ~/ai-stack
 git pull --rebase origin main   # ALWAYS first, BEFORE any edit — not just before the push
 
+# If you already have edits, `pull --rebase` aborts with "cannot pull with rebase:
+# You have unstaged changes." Commit or stash FIRST, then pull, then push:
+#   git add -A && git commit -m '...' && git pull --rebase origin main && git push origin main
+# Re-run the sweep after any rebase — it can merge in someone else's unscanned lines.
+
 # Check GitHub account is the right one
 gh auth status   # Confirm active account matches repo owner
 if gh repo view > /dev/null 2>&1; then

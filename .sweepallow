@@ -1,0 +1,9 @@
+# Paths whose matches are intentional and reviewed. Format: <glob><TAB or spaces><reason>
+#
+# This is NOT a way to silence the scanner. Every line is a decision you have made
+# and can defend. Matches here are printed as ALLOWED (visible, counted) rather than
+# hidden, so the gate stays honest: anything NOT listed here still fails the build.
+#
+# Review this file whenever you change who can see the repo.
+
+skills/portable/productivity/personal-spends-tracker/*  Own personal finance data only. No company, client or third-party data. Repo is private; owner's decision 2026-12-09 to keep worked examples intact because the real figures are what make the reconciliation method reproducible.

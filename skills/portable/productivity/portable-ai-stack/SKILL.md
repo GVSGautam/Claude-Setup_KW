@@ -43,7 +43,7 @@ This skill is the workflow. Complement it with `data-export-and-portability` for
 | API keys, credentials | No | Dangerous; always left behind |
 | Company identifiers | No | Replaced with template placeholders |
 | Customer/partner data | No | Not portable; rebuild from your method |
-| Personal financial data | No | Comp negotiation templates are blank; you fill them |
+| Personal financial data | Owner's call | Default No. Keep it only if the repo is private, the data is yours alone (no company/client/third party), and the real figures are what make a method reproducible. Record the decision in `.sweepallow` with a reason, never by weakening a detector. |
 
 ## Process
 
@@ -231,6 +231,8 @@ machine-specific values (allow-lists, real paths) in a wrapper script beside it,
 **`__pycache__` and `.pyc` files in the export.** These are binaries, they are machine-specific, and they bloat the repo. Add a `.gitignore` line: `__pycache__/` and `*.pyc` before any commit. Remove them with `git rm -r --cached` if they snuck in.
 
 **False positives in the security scan lock you up.** Add common documentation patterns to the scanner's whitelist: `example.com`, `{{PLACEHOLDERS}}`, SSH hosts like `git@github.com`, colour codes in `.json`. The sweep should be quiet enough that you actually use it; over-alerting means you skip it. Update `sweep.py` to catch the class, not just today's false positive — e.g., add both `Salary/comp figure` (keyword near amount) and `Indian lakh amount` (5-digit notation) as patterns, not just the specific numbers that triggered today.
+
+**When you deliberately keep sensitive-looking content, exempt the path — never weaken the detector.** Deleting a rule to silence one reviewed file blinds the gate everywhere else, permanently and invisibly. Use a committed allowlist (`.sweepallow`) of path globs, each with a written reason, and have the scanner print exempted matches as ALLOWED with a count rather than hiding them. Anything not listed still fails. This keeps a standing exemption honest and reviewable: you can see what you chose to carry, and new leaks elsewhere still break the build.
 
 **Delegation interrupted mid-write without you noticing.** After a `delegate_task` returns, **immediately** call `terminal(command="cd ~/ai-stack && git status")`. Check what actually landed. Use `git diff --name-only` to spot missing files. Re-dispatch the missing subset to a new agent. Never assume all files were processed just because the delegation returned.
 

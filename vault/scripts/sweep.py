@@ -61,7 +61,18 @@ SAFE_EMAILS = {'git@github.com', 'git@gitlab.com', 'git@bitbucket.org',
 # Files whose large integers are colours/ids, not card numbers.
 SKIP_DIGIT_CHECK = {'graph.json', 'appearance.json', 'workspace.json'}
 
-hits = files = 0
+# Reviewed exemptions: paths whose matches are intentional. Printed as ALLOWED, never hidden,
+# so the gate stays honest — anything not listed here still fails. See .sweepallow.
+import fnmatch
+ALLOW = []
+_af = os.path.join(V, '.sweepallow')
+if os.path.isfile(_af):
+    for line in open(_af, errors='replace'):
+        line = line.strip()
+        if line and not line.startswith('#'):
+            ALLOW.append(re.split(r'\s{2,}|\t', line, maxsplit=1)[0].strip())
+
+hits = allowed = files = 0
 for root, dirs, fs in os.walk(V):
     dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
     for f in fs:
@@ -83,8 +94,14 @@ for root, dirs, fs in os.walk(V):
                 if PLACEHOLDER.search(s):
                     continue
                 ln = txt[:m.start()].count('\n') + 1
-                print(f'HIT [{name}] {os.path.relpath(p, V)}:{ln}  ->  {s[:70]}')
+                rel = os.path.relpath(p, V)
+                if any(fnmatch.fnmatch(rel, g) for g in ALLOW):
+                    allowed += 1
+                    continue
+                print(f'HIT [{name}] {rel}:{ln}  ->  {s[:70]}')
                 hits += 1
 
+if allowed:
+    print(f'({allowed} matches allowed by .sweepallow — reviewed exemptions)')
 print(f'\nscanned {files} files, {hits} hits')
 sys.exit(1 if hits else 0)

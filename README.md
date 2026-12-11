@@ -15,7 +15,7 @@ Start with **[`REBUILD.md`](REBUILD.md)**.
 | Folder | What it holds | Read it when |
 |---|---|---|
 | **[`00-decisions/`](00-decisions/lessons.md)** | 30+ rules on cost, privacy, memory, agent design, ops | **First.** This is the part that can't be reinstalled |
-| [`hermes/`](hermes/) | Hermes runtime: sanitised config, model routing, personas, credential policy | Setting up Hermes |
+| [`hermes/`](hermes/) | Hermes runtime: sanitised config, model routing, personas, credential policy, messaging gateway | Setting up Hermes |
 | [`claude-code/`](claude-code/README.md) | Plugins, settings, permission patterns, the mature project setup | Setting up Claude Code |
 | [`claude-code/memory/`](claude-code/memory/README.md) | Working-style memories — how Claude is told to explain, recommend and lay out work | **Immediately after a restore.** Without it the rebuild behaves like a stranger |
 | [`claude-ai-account/`](claude-ai-account/account-surface.md) | claude.ai skills/plugins/connectors re-enable checklist | First week at a new company |

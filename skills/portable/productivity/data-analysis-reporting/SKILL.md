@@ -192,3 +192,8 @@ SELECT * FROM metrics ORDER BY platform, cohort;
 
 - `references/two-proportion-z-test.md` — Formula and worked example.
 - `references/significance-interpretation.md` — When to say "significant", "not significant", "trend", "inconclusive."
+
+## References
+
+- `references/workbook-layout.md` — layout conventions for the delivered workbook, and the
+  openpyxl chart-destruction trap that silently ruins hand-styled charts.
